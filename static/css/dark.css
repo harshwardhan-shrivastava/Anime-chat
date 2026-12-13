@@ -196,12 +196,9 @@ body.theme-dark{
 /* ---------- 3D only for a mouse on a wide screen ---------- */
 
 @media (min-width:821px) and (hover:hover) and (pointer:fine){
-    .theme-dark .anime-grid,
-    .theme-dark .pick-grid{
-        perspective:1300px;
-        perspective-origin:50% 35%;
-    }
-
+    /* Each card is its own 3D stage, so a card turns around its own
+       centre in every row. One stage per grid made the long New grid
+       swing its cards far away from that stage centre. */
     .theme-dark .anime-card,
     .theme-dark .pick-card{
         --rx:0deg;
@@ -210,7 +207,7 @@ body.theme-dark{
         --gy:0%;
 
         transform-style:preserve-3d;
-        transform:rotateX(0deg) rotateY(0deg) translateZ(0);
+        transform:perspective(1300px) rotateX(0deg) rotateY(0deg) translateZ(0);
         transition:transform .32s cubic-bezier(.2,.7,.3,1),
                    box-shadow .32s ease,
                    border-color .32s ease;
@@ -256,6 +253,7 @@ body.theme-dark{
     .theme-dark .anime-card:hover,
     .theme-dark .pick-card:hover{
         transform:
+            perspective(1300px)
             translate3d(0,-12px,0)
             rotateX(var(--rx))
             rotateY(var(--ry))
@@ -282,6 +280,7 @@ body.theme-dark{
     .theme-dark .anime-card.is-pressed,
     .theme-dark .pick-card.is-pressed{
         transform:
+            perspective(1300px)
             translate3d(0,-2px,0)
             rotateX(var(--rx))
             rotateY(var(--ry))
@@ -339,7 +338,10 @@ body.theme-dark{
 @media (prefers-reduced-motion:reduce){
     .theme-dark .anime-card,
     .theme-dark .anime-card:hover,
-    .theme-dark .anime-card.is-pressed{
+    .theme-dark .anime-card.is-pressed,
+    .theme-dark .pick-card,
+    .theme-dark .pick-card:hover,
+    .theme-dark .pick-card.is-pressed{
         transform:none !important;
     }
 }
