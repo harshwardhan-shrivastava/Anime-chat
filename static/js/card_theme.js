@@ -14,9 +14,16 @@
     "use strict";
 
     var CACHE_KEY = "otakul.cardAccent.v2";
-    var canHover = window.matchMedia("(hover:hover) and (pointer:fine)").matches;
     var reduceMotion = window.matchMedia("(prefers-reduced-motion:reduce)").matches;
-    var narrow = window.matchMedia("(max-width:820px)").matches;
+
+    // The 3D tilt is for a computer only: a wide screen with a real mouse.
+    // A phone or a tablet keeps flat cards, and this rule follows a resize
+    // or a rotation, so a tablet turned to the side still stays flat.
+    var desktop = window.matchMedia("(min-width:821px) and (hover:hover) and (pointer:fine)");
+
+    function tiltAllowed() {
+        return desktop.matches && !reduceMotion;
+    }
 
     var cache = {};
     try {
@@ -277,11 +284,6 @@
 
     /* ---------- 3D tilt + press ---------- */
 
-    if (!canHover || reduceMotion) {
-        window.addEventListener("pagehide", saveCache);
-        return;
-    }
-
     var active = null;
     var frame = 0;
     var last = null;
@@ -313,7 +315,7 @@
     }
 
     document.addEventListener("pointermove", function (e) {
-        if (narrow) return;
+        if (!tiltAllowed()) return;
         var card = cardFrom(e.target);
         if (card !== active) {
             settle(active);
@@ -325,7 +327,7 @@
     }, { passive: true });
 
     document.addEventListener("pointerdown", function (e) {
-        if (narrow) return;
+        if (!tiltAllowed()) return;
         var card = cardFrom(e.target);
         if (card) card.classList.add("is-pressed");
     }, { passive: true });
@@ -337,6 +339,16 @@
         });
     }
 
+    // Back to a phone width or a touch screen: drop any tilt in progress.
+    function stopTilt() {
+        settle(active);
+        active = null;
+        last = null;
+        release();
+    }
+
+    if (desktop.addEventListener) desktop.addEventListener("change", stopTilt);
+
     document.addEventListener("pointerup", release, { passive: true });
     document.addEventListener("pointercancel", release, { passive: true });
     document.addEventListener("pointerleave", function () {
@@ -347,6 +359,7 @@
     window.addEventListener("blur", release);
 
     window.addEventListener("pagehide", saveCache);
+    window.addEventListener("orientationchange", stopTilt);
     document.addEventListener("visibilitychange", function () {
         if (document.visibilityState === "hidden") saveCache();
     });

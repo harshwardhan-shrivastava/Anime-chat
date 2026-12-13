@@ -120,13 +120,10 @@ body.theme-dark{
 }
 
 /* ==========================================================
-   ANIME CARD — glass panel, own colour, 3D on hover
+   ANIME CARD — glass panel, own colour
+   The 3D tilt is for computers only. A phone or tablet gets a
+   flat tile: same colours, no perspective, no glare, no lift.
    ========================================================== */
-
-.theme-dark .anime-grid{
-    perspective:1300px;
-    perspective-origin:50% 35%;
-}
 
 .theme-dark .anime-card{
     --accent:#8f5bff;
@@ -135,10 +132,6 @@ body.theme-dark{
     --accent-wash:rgba(var(--accent-rgb), .16);
     --accent-shadow:rgba(var(--accent-rgb), .45);
     --accent-light:#c9a8ff;
-    --rx:0deg;
-    --ry:0deg;
-    --gx:50%;
-    --gy:0%;
 
     position:relative;
     background:
@@ -148,84 +141,6 @@ body.theme-dark{
     box-shadow:
         0 1px 0 rgba(255,255,255,.04) inset,
         0 18px 40px -26px #000;
-    transform-style:preserve-3d;
-    transform:rotateX(0deg) rotateY(0deg) translateZ(0);
-    transition:transform .32s cubic-bezier(.2,.7,.3,1),
-               box-shadow .32s ease,
-               border-color .32s ease;
-    will-change:transform;
-}
-
-.theme-dark .anime-card::after{
-    content:"";
-    position:absolute;
-    left:0;
-    right:0;
-    bottom:0;
-    height:3px;
-    border-radius:0 0 17px 17px;
-    background:linear-gradient(90deg,var(--accent),rgba(255,255,255,0));
-    transform:scaleX(0);
-    transform-origin:left center;
-    transition:transform .4s cubic-bezier(.2,.7,.3,1);
-    pointer-events:none;
-    z-index:4;
-}
-
-@media (hover:hover) and (pointer:fine){
-    .theme-dark .anime-card:hover{
-        transform:
-            translate3d(0,-10px,0)
-            rotateX(var(--rx))
-            rotateY(var(--ry))
-            scale(1.02);
-        border-color:var(--accent);
-        box-shadow:
-            0 1px 0 rgba(255,255,255,.06) inset,
-            0 34px 60px -26px var(--accent-shadow),
-            0 0 0 1px var(--accent-soft);
-    }
-
-    .theme-dark .anime-card:hover::after{
-        transform:scaleX(1);
-    }
-
-    .theme-dark .anime-card:hover .image-box img{
-        transform:scale(1.06);
-    }
-}
-
-.theme-dark .anime-card.is-pressed{
-    transform:
-        translate3d(0,-2px,0)
-        rotateX(var(--rx))
-        rotateY(var(--ry))
-        scale(.985);
-    transition-duration:.1s;
-}
-
-.theme-dark .image-box{
-    background:#100e22;
-}
-
-.theme-dark .image-box::after{
-    content:"";
-    position:absolute;
-    inset:0;
-    background:radial-gradient(
-        420px circle at var(--gx) var(--gy),
-        rgba(255,255,255,.28),
-        rgba(255,255,255,0) 62%);
-    opacity:0;
-    transition:opacity .3s ease;
-    pointer-events:none;
-    z-index:3;
-}
-
-@media (hover:hover) and (pointer:fine){
-    .theme-dark .anime-card:hover .image-box::after{
-        opacity:1;
-    }
 }
 
 .theme-dark .anime-card .card-content{
@@ -257,6 +172,99 @@ body.theme-dark{
     color:var(--accent-light);
 }
 
+/* ---------- 3D only for a mouse on a wide screen ---------- */
+
+@media (min-width:821px) and (hover:hover) and (pointer:fine){
+    .theme-dark .anime-grid{
+        perspective:1300px;
+        perspective-origin:50% 35%;
+    }
+
+    .theme-dark .anime-card{
+        --rx:0deg;
+        --ry:0deg;
+        --gx:50%;
+        --gy:0%;
+
+        transform-style:preserve-3d;
+        transform:rotateX(0deg) rotateY(0deg) translateZ(0);
+        transition:transform .32s cubic-bezier(.2,.7,.3,1),
+                   box-shadow .32s ease,
+                   border-color .32s ease;
+        will-change:transform;
+    }
+
+    /* coloured line slides in along the bottom edge */
+    .theme-dark .anime-card::after{
+        content:"";
+        position:absolute;
+        left:0;
+        right:0;
+        bottom:0;
+        height:3px;
+        border-radius:0 0 17px 17px;
+        background:linear-gradient(90deg,var(--accent),rgba(255,255,255,0));
+        transform:scaleX(0);
+        transform-origin:left center;
+        transition:transform .4s cubic-bezier(.2,.7,.3,1);
+        pointer-events:none;
+        z-index:4;
+    }
+
+    .theme-dark .image-box{
+        background:#100e22;
+    }
+
+    /* soft glare that follows the cursor */
+    .theme-dark .image-box::after{
+        content:"";
+        position:absolute;
+        inset:0;
+        background:radial-gradient(
+            420px circle at var(--gx) var(--gy),
+            rgba(255,255,255,.28),
+            rgba(255,255,255,0) 62%);
+        opacity:0;
+        transition:opacity .3s ease;
+        pointer-events:none;
+        z-index:3;
+    }
+
+    .theme-dark .anime-card:hover{
+        transform:
+            translate3d(0,-10px,0)
+            rotateX(var(--rx))
+            rotateY(var(--ry))
+            scale(1.02);
+        border-color:var(--accent);
+        box-shadow:
+            0 1px 0 rgba(255,255,255,.06) inset,
+            0 34px 60px -26px var(--accent-shadow),
+            0 0 0 1px var(--accent-soft);
+    }
+
+    .theme-dark .anime-card:hover::after{
+        transform:scaleX(1);
+    }
+
+    .theme-dark .anime-card:hover .image-box img{
+        transform:scale(1.06);
+    }
+
+    .theme-dark .anime-card:hover .image-box::after{
+        opacity:1;
+    }
+
+    .theme-dark .anime-card.is-pressed{
+        transform:
+            translate3d(0,-2px,0)
+            rotateX(var(--rx))
+            rotateY(var(--ry))
+            scale(.985);
+        transition-duration:.1s;
+    }
+}
+
 /* ---------- footer ---------- */
 
 .theme-dark .site-footer{
@@ -282,11 +290,12 @@ body.theme-dark{
     }
 }
 
-/* ---------- phones / reduced motion: flat tiles ---------- */
+/* ---------- reduced motion: flat tiles ---------- */
 
-@media (max-width:820px), (hover:none), (prefers-reduced-motion:reduce){
+@media (prefers-reduced-motion:reduce){
+    .theme-dark .anime-card,
     .theme-dark .anime-card:hover,
     .theme-dark .anime-card.is-pressed{
-        transform:none;
+        transform:none !important;
     }
 }
