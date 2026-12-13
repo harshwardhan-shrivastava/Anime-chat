@@ -289,7 +289,7 @@ body.theme-dark{
         transition-duration:.1s;
     }
 
-    /* ---- every card drifts a little, each on its own beat ---- */
+    /* ---- every card drifts on its own beat, at hover weight ---- */
 
     .theme-dark .anime-card,
     .theme-dark .pick-card{
@@ -305,8 +305,8 @@ body.theme-dark{
 }
 
 @keyframes ota-idle{
-    0%, 100%{ transform:translate3d(0, 0, 0); }
-    50%     { transform:translate3d(0, -5px, 0); }
+    0%, 100%{ transform:translate3d(0, 0, 0) scale(1); }
+    50%     { transform:translate3d(0, -9px, 0) scale(1.006); }
 }
 
 /* ---------- footer ---------- */
