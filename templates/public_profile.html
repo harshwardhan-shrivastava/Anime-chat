@@ -17,12 +17,11 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='css/auth.css') }}?v=20260903a">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/profile.css') }}?v=20260903d">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/rankings.css') }}?v=20260902k">
+
 <link rel="stylesheet"
-    href="{{ url_for('static', filename='css/light.css') }}?v=20261213h">
-<link rel="stylesheet"
-    href="{{ url_for('static', filename='css/light-pages.css') }}?v=20261213g">
+    href="{{ url_for('static', filename='css/dark.css') }}?v=20261213c">
 </head>
-<body class="theme-light">
+<body class="theme-dark">
     {% include '_navbar.html' %}
 
     <main class="profile-page">
@@ -89,6 +88,6 @@
 
 {% include "_mobile_tabbar.html" %}
 
-<script src="{{ url_for('static', filename='js/light_theme.js') }}?v=20261213a" defer></script>
+<script src="{{ url_for('static', filename='js/card_theme.js') }}?v=20261213c" defer></script>
 </body>
 </html>

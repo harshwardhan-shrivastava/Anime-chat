@@ -25,12 +25,11 @@
     <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"></noscript>
     <link rel="stylesheet" href="{{ url_for('static', filename='css/threads.css') }}?v=20260904b">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/rank_badges.css') }}?v=20260901c">
+
 <link rel="stylesheet"
-    href="{{ url_for('static', filename='css/light.css') }}?v=20261213h">
-<link rel="stylesheet"
-    href="{{ url_for('static', filename='css/light-pages.css') }}?v=20261213g">
+    href="{{ url_for('static', filename='css/dark.css') }}?v=20261213c">
 </head>
-<body class="theme-light"
+<body class="theme-dark"
     data-user='{{ current_user | tojson if current_user else "null" }}'
     data-conversations='{{ conversations | tojson }}'
     data-notifications='{{ unread_notifications }}'
@@ -804,6 +803,6 @@
 
 {% include "_apk_banner.html" %}
 
-<script src="{{ url_for('static', filename='js/light_theme.js') }}?v=20261213a" defer></script>
+<script src="{{ url_for('static', filename='js/card_theme.js') }}?v=20261213c" defer></script>
 </body>
 </html>

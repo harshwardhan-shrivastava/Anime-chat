@@ -50,13 +50,12 @@
     <link rel="preconnect" href="https://media.kitsu.app" crossorigin>
     <link rel="dns-prefetch" href="https://media.kitsu.app">
 
+
 <link rel="stylesheet"
-    href="{{ url_for('static', filename='css/light.css') }}?v=20261213h">
-<link rel="stylesheet"
-    href="{{ url_for('static', filename='css/light-pages.css') }}?v=20261213g">
+    href="{{ url_for('static', filename='css/dark.css') }}?v=20261213c">
 </head>
 
-<body class="theme-light" data-anime-slug="{{ anime.slug }}" data-user-id="{{ current_user.id if current_user else '' }}" data-user-rank="{{ user_rank or '' }}">
+<body class="theme-dark" data-anime-slug="{{ anime.slug }}" data-user-id="{{ current_user.id if current_user else '' }}" data-user-rank="{{ user_rank or '' }}">
 
     <!-- Background Effects -->
 
@@ -909,7 +908,7 @@
 
 {% include "_footer.html" %}
 
-<script src="{{ url_for('static', filename='js/light_theme.js') }}?v=20261213a" defer></script>
+<script src="{{ url_for('static', filename='js/card_theme.js') }}?v=20261213c" defer></script>
 </body>
 
 </html>

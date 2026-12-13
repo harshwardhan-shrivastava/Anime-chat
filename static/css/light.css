@@ -320,10 +320,11 @@ body.theme-light{
 
 .theme-light .anime-card{
     --accent:#8f5bff;
+    --accent-rgb:143, 91, 255;
     --accent-ink:#5b21b6;
-    --accent-soft:rgba(143,91,255,.18);
-    --accent-wash:rgba(143,91,255,.10);
-    --accent-shadow:rgba(143,91,255,.32);
+    --accent-soft:rgba(var(--accent-rgb), .18);
+    --accent-wash:rgba(var(--accent-rgb), .10);
+    --accent-shadow:rgba(var(--accent-rgb), .34);
     --rx:0deg;
     --ry:0deg;
     --gx:50%;
@@ -687,10 +688,11 @@ body.theme-light{
 
 .theme-light .pick-card{
     --accent:#8f5bff;
+    --accent-rgb:143, 91, 255;
     --accent-ink:#5b21b6;
-    --accent-soft:rgba(143,91,255,.18);
-    --accent-wash:rgba(143,91,255,.10);
-    --accent-shadow:rgba(143,91,255,.32);
+    --accent-soft:rgba(var(--accent-rgb), .18);
+    --accent-wash:rgba(var(--accent-rgb), .10);
+    --accent-shadow:rgba(var(--accent-rgb), .34);
 
     background:linear-gradient(180deg, #fffdfb 0%, #fffdfb 58%, var(--accent-wash) 100%);
     border:1px solid var(--accent-soft);

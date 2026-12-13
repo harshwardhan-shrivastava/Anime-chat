@@ -1,5 +1,5 @@
 /* ==========================================================
-   OTAKUL — CARD COLOUR + 3D TILT
+   OTAKUL — CARD COLOUR + 3D TILT (works in the dark and light skins)
    - Asks /api/accent/<slug> for the poster's own dominant colour
      (computed once server-side, see cover_colors.py) and sets
      --accent / --accent-ink / --accent-soft / --accent-wash /
@@ -110,13 +110,25 @@
         return toHex(hslToRgb(hsl[0], clamp(hsl[1], 0.45, 0.8), clamp(hsl[2] * 0.62, 0.24, 0.40)));
     }
 
+    // A lighter version of the accent, for text on dark panels.
+    function lighten(hex) {
+        var hsl = rgbToHsl(
+            parseInt(hex.slice(1, 3), 16),
+            parseInt(hex.slice(3, 5), 16),
+            parseInt(hex.slice(5, 7), 16)
+        );
+        return toHex(hslToRgb(hsl[0], clamp(hsl[1], 0.45, 0.8), clamp(hsl[2] + 0.26, 0.62, 0.78)));
+    }
+
     function apply(card, hex) {
         if (!hex) return;
         card.style.setProperty("--accent", hex);
+        card.style.setProperty("--accent-rgb",
+            parseInt(hex.slice(1, 3), 16) + ", " +
+            parseInt(hex.slice(3, 5), 16) + ", " +
+            parseInt(hex.slice(5, 7), 16));
         card.style.setProperty("--accent-ink", ink(hex));
-        card.style.setProperty("--accent-soft", rgba(hex, 0.18));
-        card.style.setProperty("--accent-wash", rgba(hex, 0.10));
-        card.style.setProperty("--accent-shadow", rgba(hex, 0.34));
+        card.style.setProperty("--accent-light", lighten(hex));
     }
 
     /* ---------- colour while the poster colour is unknown ---------- */

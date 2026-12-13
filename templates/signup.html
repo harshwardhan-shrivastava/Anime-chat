@@ -26,12 +26,11 @@
     {% if turnstile_site_key %}
     <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
     {% endif %}
+
 <link rel="stylesheet"
-    href="{{ url_for('static', filename='css/light.css') }}?v=20261213h">
-<link rel="stylesheet"
-    href="{{ url_for('static', filename='css/light-pages.css') }}?v=20261213g">
+    href="{{ url_for('static', filename='css/dark.css') }}?v=20261213c">
 </head>
-<body class="auth-body theme-light">
+<body class="auth-body theme-dark">
 
 <div class="background">
     <div class="circle one"></div>
@@ -280,6 +279,6 @@ AVATAR CONFIRMATION POPUP
 
 {% include "_footer.html" %}
 
-<script src="{{ url_for('static', filename='js/light_theme.js') }}?v=20261213a" defer></script>
+<script src="{{ url_for('static', filename='js/card_theme.js') }}?v=20261213c" defer></script>
 </body>
 </html>

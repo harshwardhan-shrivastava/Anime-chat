@@ -1,0 +1,292 @@
+/* ==========================================================
+   OTAKUL — "OTAKU NIGHT" THEME (dark, colourful)
+   The original site was dark; this keeps that base but replaces the
+   flat black shell with a deep indigo night sky, coloured aurora
+   glows and glass panels. Every anime card still wears its own
+   poster colour and still lifts in 3D.
+   Loaded after the page stylesheets; applies where <body> has
+   class="theme-dark", so the untouched dark sheets stay the base.
+   ========================================================== */
+
+body.theme-dark{
+    background:#0a0917;
+    color:#f2effc;
+}
+
+/* ---------- night sky + aurora ---------- */
+
+.theme-dark .background{
+    background:
+    radial-gradient(920px 640px at 6% -10%, rgba(124,58,237,.42) 0%, rgba(124,58,237,0) 62%),
+    radial-gradient(860px 600px at 98% 2%, rgba(14,165,233,.30) 0%, rgba(14,165,233,0) 60%),
+    radial-gradient(940px 720px at 76% 98%, rgba(236,72,153,.22) 0%, rgba(236,72,153,0) 64%),
+    radial-gradient(700px 520px at 12% 92%, rgba(16,185,129,.16) 0%, rgba(16,185,129,0) 62%),
+    linear-gradient(180deg,#0c0a1d 0%, #0a0917 55%, #080713 100%);
+}
+
+.theme-dark .background .circle{
+    opacity:.16;
+}
+
+/* ---------- navbar ---------- */
+
+.theme-dark nav.main-nav,
+.theme-dark .main-nav{
+    background:rgba(17,14,34,.78);
+    border:1px solid rgba(255,255,255,.09);
+    box-shadow:0 1px 0 rgba(255,255,255,.04) inset, 0 22px 50px -30px #000;
+}
+
+.theme-dark .nav-links a{
+    color:#cdc7e6;
+}
+
+.theme-dark .nav-links a:hover{
+    color:#ffffff;
+    background:rgba(143,91,255,.18);
+    box-shadow:0 0 18px rgba(143,91,255,.32);
+}
+
+.theme-dark .mood-btn{
+    color:#d6d1ea;
+    border:1px solid rgba(255,255,255,.12);
+    background:rgba(255,255,255,.04);
+}
+
+.theme-dark .mood-btn:hover{
+    color:#fff;
+    border-color:rgba(143,91,255,.55);
+    background:rgba(143,91,255,.16);
+}
+
+.theme-dark .nav-user-pill{
+    background:rgba(255,255,255,.05);
+    border:1px solid rgba(255,255,255,.11);
+}
+
+.theme-dark .nav-user-menu{
+    background:#171335;
+    border:1px solid rgba(143,91,255,.35);
+    box-shadow:0 26px 60px -20px #000;
+}
+
+/* ---------- hero + headings ---------- */
+
+.theme-dark .hero p,
+.theme-dark .browse-sub,
+.theme-dark .section-title .browse-sub{
+    color:#a79fc4;
+}
+
+.theme-dark .section-title h2,
+.theme-dark .browse-head h1,
+.theme-dark .hero h1{
+    color:#f6f3ff;
+}
+
+.theme-dark .search-box,
+.theme-dark .hero .search-box{
+    background:rgba(255,255,255,.05);
+    border:1px solid rgba(255,255,255,.10);
+    backdrop-filter:blur(18px);
+}
+
+.theme-dark .search-box input{
+    color:#f2effc;
+}
+
+.theme-dark .search-box input::placeholder{
+    color:#8d86a8;
+}
+
+/* ---------- browse filters ---------- */
+
+.theme-dark .sort-tab,
+.theme-dark .genre-chip{
+    background:rgba(255,255,255,.04);
+    border:1px solid rgba(255,255,255,.10);
+    color:#cfc9e6;
+}
+
+.theme-dark .sort-tab:hover,
+.theme-dark .genre-chip:hover{
+    border-color:rgba(143,91,255,.6);
+    color:#fff;
+}
+
+.theme-dark .load-more-btn{
+    background:linear-gradient(135deg,#7c3aed,#4338ca);
+    box-shadow:0 14px 34px -16px rgba(124,58,237,.8);
+}
+
+/* ==========================================================
+   ANIME CARD — glass panel, own colour, 3D on hover
+   ========================================================== */
+
+.theme-dark .anime-grid{
+    perspective:1300px;
+    perspective-origin:50% 35%;
+}
+
+.theme-dark .anime-card{
+    --accent:#8f5bff;
+    --accent-rgb:143, 91, 255;
+    --accent-soft:rgba(var(--accent-rgb), .38);
+    --accent-wash:rgba(var(--accent-rgb), .16);
+    --accent-shadow:rgba(var(--accent-rgb), .45);
+    --accent-light:#c9a8ff;
+    --rx:0deg;
+    --ry:0deg;
+    --gx:50%;
+    --gy:0%;
+
+    position:relative;
+    background:
+        linear-gradient(180deg, #171430 0%, #171430 56%, var(--accent-wash) 100%);
+    border:1px solid var(--accent-soft);
+    border-radius:18px;
+    box-shadow:
+        0 1px 0 rgba(255,255,255,.04) inset,
+        0 18px 40px -26px #000;
+    transform-style:preserve-3d;
+    transform:rotateX(0deg) rotateY(0deg) translateZ(0);
+    transition:transform .32s cubic-bezier(.2,.7,.3,1),
+               box-shadow .32s ease,
+               border-color .32s ease;
+    will-change:transform;
+}
+
+.theme-dark .anime-card::after{
+    content:"";
+    position:absolute;
+    left:0;
+    right:0;
+    bottom:0;
+    height:3px;
+    border-radius:0 0 17px 17px;
+    background:linear-gradient(90deg,var(--accent),rgba(255,255,255,0));
+    transform:scaleX(0);
+    transform-origin:left center;
+    transition:transform .4s cubic-bezier(.2,.7,.3,1);
+    pointer-events:none;
+    z-index:4;
+}
+
+@media (hover:hover) and (pointer:fine){
+    .theme-dark .anime-card:hover{
+        transform:
+            translate3d(0,-10px,0)
+            rotateX(var(--rx))
+            rotateY(var(--ry))
+            scale(1.02);
+        border-color:var(--accent);
+        box-shadow:
+            0 1px 0 rgba(255,255,255,.06) inset,
+            0 34px 60px -26px var(--accent-shadow),
+            0 0 0 1px var(--accent-soft);
+    }
+
+    .theme-dark .anime-card:hover::after{
+        transform:scaleX(1);
+    }
+
+    .theme-dark .anime-card:hover .image-box img{
+        transform:scale(1.06);
+    }
+}
+
+.theme-dark .anime-card.is-pressed{
+    transform:
+        translate3d(0,-2px,0)
+        rotateX(var(--rx))
+        rotateY(var(--ry))
+        scale(.985);
+    transition-duration:.1s;
+}
+
+.theme-dark .image-box{
+    background:#100e22;
+}
+
+.theme-dark .image-box::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:radial-gradient(
+        420px circle at var(--gx) var(--gy),
+        rgba(255,255,255,.28),
+        rgba(255,255,255,0) 62%);
+    opacity:0;
+    transition:opacity .3s ease;
+    pointer-events:none;
+    z-index:3;
+}
+
+@media (hover:hover) and (pointer:fine){
+    .theme-dark .anime-card:hover .image-box::after{
+        opacity:1;
+    }
+}
+
+.theme-dark .anime-card .card-content{
+    border-top:2px solid var(--accent);
+}
+
+.theme-dark .card-content h3{
+    color:#f6f3ff;
+}
+
+.theme-dark .anime-description,
+.theme-dark .members{
+    color:#a79fc4;
+}
+
+.theme-dark .heart{
+    color:#8d86a8;
+}
+
+.theme-dark .enter-chat{
+    color:var(--accent-light);
+}
+
+.theme-dark .enter-chat:hover{
+    color:#ffffff;
+}
+
+.theme-dark .card-list-btn:hover{
+    color:var(--accent-light);
+}
+
+/* ---------- footer ---------- */
+
+.theme-dark .site-footer{
+    background:linear-gradient(180deg, rgba(10,9,23,0) 0%, #100d21 40%);
+    border-top:1px solid rgba(255,255,255,.07);
+}
+
+/* ---------- phone bar ---------- */
+
+@media (max-width:820px){
+    .theme-dark .mob-tabbar{
+        background:rgba(17,14,34,.92);
+        border-top:1px solid rgba(255,255,255,.08);
+        box-shadow:0 -16px 40px -30px #000;
+    }
+
+    .theme-dark .mob-tabbar .mtb-item{
+        color:#8d86a8;
+    }
+
+    .theme-dark .mob-tabbar .mtb-item.active{
+        color:#4ade80;
+    }
+}
+
+/* ---------- phones / reduced motion: flat tiles ---------- */
+
+@media (max-width:820px), (hover:none), (prefers-reduced-motion:reduce){
+    .theme-dark .anime-card:hover,
+    .theme-dark .anime-card.is-pressed{
+        transform:none;
+    }
+}
