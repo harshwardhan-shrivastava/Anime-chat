@@ -172,15 +172,38 @@ body.theme-dark{
     color:var(--accent-light);
 }
 
+/* ---------- For You page pick cards wear the same colours ---------- */
+
+.theme-dark .pick-card{
+    --accent:#8f5bff;
+    --accent-rgb:143, 91, 255;
+    --accent-soft:rgba(var(--accent-rgb), .38);
+    --accent-wash:rgba(var(--accent-rgb), .16);
+    --accent-shadow:rgba(var(--accent-rgb), .45);
+    --accent-light:#c9a8ff;
+
+    background:linear-gradient(180deg, #171430 0%, #171430 56%, var(--accent-wash) 100%);
+    border:1px solid var(--accent-soft);
+    box-shadow:
+        0 1px 0 rgba(255,255,255,.04) inset,
+        0 18px 40px -26px #000;
+}
+
+.theme-dark .pick-info h3 a{
+    color:#f6f3ff;
+}
+
 /* ---------- 3D only for a mouse on a wide screen ---------- */
 
 @media (min-width:821px) and (hover:hover) and (pointer:fine){
-    .theme-dark .anime-grid{
+    .theme-dark .anime-grid,
+    .theme-dark .pick-grid{
         perspective:1300px;
         perspective-origin:50% 35%;
     }
 
-    .theme-dark .anime-card{
+    .theme-dark .anime-card,
+    .theme-dark .pick-card{
         --rx:0deg;
         --ry:0deg;
         --gx:50%;
@@ -230,12 +253,13 @@ body.theme-dark{
         z-index:3;
     }
 
-    .theme-dark .anime-card:hover{
+    .theme-dark .anime-card:hover,
+    .theme-dark .pick-card:hover{
         transform:
-            translate3d(0,-10px,0)
+            translate3d(0,-12px,0)
             rotateX(var(--rx))
             rotateY(var(--ry))
-            scale(1.02);
+            scale(1.025);
         border-color:var(--accent);
         box-shadow:
             0 1px 0 rgba(255,255,255,.06) inset,
@@ -255,7 +279,8 @@ body.theme-dark{
         opacity:1;
     }
 
-    .theme-dark .anime-card.is-pressed{
+    .theme-dark .anime-card.is-pressed,
+    .theme-dark .pick-card.is-pressed{
         transform:
             translate3d(0,-2px,0)
             rotateX(var(--rx))
@@ -263,6 +288,25 @@ body.theme-dark{
             scale(.985);
         transition-duration:.1s;
     }
+
+    /* ---- every card drifts a little, each on its own beat ---- */
+
+    .theme-dark .anime-card,
+    .theme-dark .pick-card{
+        animation:ota-idle var(--idle-dur, 7s) ease-in-out var(--idle-delay, 0s) infinite;
+    }
+
+    .theme-dark .anime-card:hover,
+    .theme-dark .anime-card.is-pressed,
+    .theme-dark .pick-card:hover,
+    .theme-dark .pick-card.is-pressed{
+        animation:none;
+    }
+}
+
+@keyframes ota-idle{
+    0%, 100%{ transform:translate3d(0, 0, 0); }
+    50%     { transform:translate3d(0, -5px, 0); }
 }
 
 /* ---------- footer ---------- */

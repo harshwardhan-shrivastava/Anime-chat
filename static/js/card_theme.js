@@ -247,6 +247,12 @@
     function register(card) {
         if (card.__otaWatched) return;
         card.__otaWatched = true;
+
+        // Give each card its own slow float, so a grid never moves in step.
+        // A negative delay starts it part-way through, not all at once.
+        card.style.setProperty("--idle-dur", (6.5 + Math.random() * 3).toFixed(2) + "s");
+        card.style.setProperty("--idle-delay", (-Math.random() * 6).toFixed(2) + "s");
+
         if (io) io.observe(card);
         else pending.push(function () { colorCard(card); });
     }
@@ -294,8 +300,8 @@
         var rect = active.getBoundingClientRect();
         var px = clamp((last.clientX - rect.left) / rect.width, 0, 1);
         var py = clamp((last.clientY - rect.top) / rect.height, 0, 1);
-        active.style.setProperty("--ry", ((px - 0.5) * 10).toFixed(2) + "deg");
-        active.style.setProperty("--rx", ((0.5 - py) * 10).toFixed(2) + "deg");
+        active.style.setProperty("--ry", ((px - 0.5) * 7).toFixed(2) + "deg");
+        active.style.setProperty("--rx", ((0.5 - py) * 7).toFixed(2) + "deg");
         active.style.setProperty("--gx", (px * 100).toFixed(1) + "%");
         active.style.setProperty("--gy", (py * 100).toFixed(1) + "%");
     }
