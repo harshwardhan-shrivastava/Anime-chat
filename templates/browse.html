@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="manifest" href="/manifest.webmanifest">
-    <meta name="theme-color" content="#0d1117">
+    <meta name="theme-color" content="#f2f3f5">
     <link rel="apple-touch-icon" href="/static/icons/apple-touch-icon.png">
 
     <title>{{ page_title }} · Otakul</title>
@@ -18,6 +18,10 @@
 
     <link rel="stylesheet"
     href="{{ url_for('static', filename='css/style.css') }}?v=20260903e">
+
+    <!-- Light surface + per-anime card colour + 3D cards (scoped to .theme-light) -->
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='css/light.css') }}?v=20261213h">
 
     <link rel="stylesheet"
     href="{{ url_for('static', filename='css/list_picker.css') }}?v=20260902u">
@@ -45,9 +49,11 @@
     <script src="https://kit.fontawesome.com/6c5c3d9d54.js"
     crossorigin="anonymous" defer></script>
 
+<link rel="stylesheet"
+    href="{{ url_for('static', filename='css/light-pages.css') }}?v=20261213g">
 </head>
 
-<body>
+<body class="theme-light">
 
 <div class="background">
     <div class="circle one"></div>
@@ -127,6 +133,7 @@
 </div>
 
 <script src="{{ url_for('static', filename='js/list_picker.js') }}?v=20260902u"></script>
+<script src="{{ url_for('static', filename='js/light_theme.js') }}?v=20261213h" defer></script>
 
 <script>
 (function () {

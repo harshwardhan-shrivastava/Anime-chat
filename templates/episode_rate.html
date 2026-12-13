@@ -35,9 +35,13 @@
     <link rel="stylesheet"
         href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
+<link rel="stylesheet"
+    href="{{ url_for('static', filename='css/light.css') }}?v=20261213h">
+<link rel="stylesheet"
+    href="{{ url_for('static', filename='css/light-pages.css') }}?v=20261213g">
 </head>
 
-<body data-anime-slug="{{ anime.slug }}"
+<body class="theme-light" data-anime-slug="{{ anime.slug }}"
       data-season-idx="{{ season_idx }}"
       data-episode-number="{{ episode_number }}">
 
@@ -481,6 +485,7 @@
 
 {% include "_footer.html" %}
 
+<script src="{{ url_for('static', filename='js/light_theme.js') }}?v=20261213a" defer></script>
 </body>
 
 </html>

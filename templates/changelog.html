@@ -24,33 +24,33 @@
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
-            background: #0b1018;
-            color: #cbd5e1;
+            background: #f7f1e8;
+            color: #3f3846;
             font-family: 'Montserrat', system-ui, sans-serif;
             line-height: 1.7;
         }
         .bg { position: fixed; inset: 0; z-index: -1;
-              background: linear-gradient(145deg, #07090f 0%, #0d1324 35%, #111827 65%, #090b10 100%); }
+              background: radial-gradient(900px 600px at 8% -6%, #ffe3cf 0%, rgba(255,227,207,0) 62%), radial-gradient(820px 560px at 96% 4%, #e6dcff 0%, rgba(230,220,255,0) 60%), radial-gradient(900px 700px at 74% 96%, #d8f2ee 0%, rgba(216,242,238,0) 62%), linear-gradient(180deg, #fbf6ef 0%, #f5eee6 60%, #f3ece6 100%); }
         .wrap { max-width: 880px; margin: 0 auto; padding: 48px 24px 24px; }
-        .brand { display: inline-block; font-size: 1.6rem; font-weight: 800; color: #fff;
+        .brand { display: inline-block; font-size: 1.6rem; font-weight: 800; color: #221e2b;
                  text-decoration: none; letter-spacing: 0.5px; }
         .brand span { color: #22c55e; }
-        h1 { color: #fff; font-size: 2rem; font-weight: 800; margin: 32px 0 6px; }
-        .updated { color: #64748b; font-size: 0.8rem; margin-bottom: 10px; }
-        .lead { color: #94a3b8; font-size: 0.92rem; max-width: 680px; margin-bottom: 30px; }
+        h1 { color: #221e2b; font-size: 2rem; font-weight: 800; margin: 32px 0 6px; }
+        .updated { color: #8f8695; font-size: 0.8rem; margin-bottom: 10px; }
+        .lead { color: #5f5666; font-size: 0.92rem; max-width: 680px; margin-bottom: 30px; }
 
         /* The changelog box */
         .cl-box {
-            background: rgba(255,255,255,0.03);
-            border: 1px solid rgba(255,255,255,0.08);
+            background: #fffdfb;
+            border: 1px solid #ecdcd0;
             border-radius: 20px;
             padding: 12px 26px 26px;
-            box-shadow: 0 18px 50px -22px rgba(0,0,0,0.7), inset 0 1px 0 rgba(255,255,255,0.05);
+            box-shadow: 0 18px 50px -32px rgba(64,44,32,0.5);
         }
         .cl-entry {
             position: relative;
             padding: 22px 0 22px 30px;
-            border-left: 2px solid rgba(255,255,255,0.07);
+            border-left: 2px solid #efe4d9;
             margin-left: 12px;
         }
         .cl-entry:last-child { border-left-color: transparent; padding-bottom: 6px; }
@@ -84,23 +84,27 @@
         .cl-entry.trust .cl-date { background: rgba(143,91,255,0.12); border-color: rgba(143,91,255,0.35); color: #b39dff; }
         .cl-entry.data .cl-date { background: rgba(56,189,248,0.1); border-color: rgba(56,189,248,0.3); color: #7dd3fc; }
         .cl-entry.speed .cl-date { background: rgba(244,114,182,0.1); border-color: rgba(244,114,182,0.3); color: #f9a8d4; }
-        .cl-entry h2 { color: #e7ecf3; font-size: 1.1rem; font-weight: 800; margin-bottom: 4px; }
-        .cl-entry .sub { color: #8b98ab; font-size: 0.8rem; margin-bottom: 10px; }
+        .cl-entry h2 { color: #221e2b; font-size: 1.1rem; font-weight: 800; margin-bottom: 4px; }
+        .cl-entry .sub { color: #6d6572; font-size: 0.8rem; margin-bottom: 10px; }
         .cl-entry ul { margin: 0 0 4px 20px; }
-        .cl-entry li { margin-bottom: 7px; color: #aeb9c9; font-size: 0.9rem; }
-        .cl-entry li b { color: #e7ecf3; }
+        .cl-entry li { margin-bottom: 7px; color: #4f4759; font-size: 0.9rem; }
+        .cl-entry li b { color: #221e2b; }
         .cl-entry li .g { color: #4ade80; font-weight: 600; }
         .cl-entry li .r { color: #f87171; font-weight: 600; }
         .cl-entry li .y { color: #fbbf24; font-weight: 600; }
 
         .back { display: inline-block; margin-top: 34px; padding: 10px 22px;
-                background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);
-                border-radius: 999px; color: #e2e8f0; font-weight: 600; font-size: 0.85rem;
+                background: #fffdfb; border: 1px solid #ecdcd0;
+                border-radius: 999px; color: #4a4155; font-weight: 600; font-size: 0.85rem;
                 text-decoration: none; }
         .back:hover { border-color: #22c55e; color: #22c55e; }
     </style>
+<link rel="stylesheet"
+    href="{{ url_for('static', filename='css/light.css') }}?v=20261213h">
+<link rel="stylesheet"
+    href="{{ url_for('static', filename='css/light-pages.css') }}?v=20261213g">
 </head>
-<body>
+<body class="theme-light">
 
 {% include "_navbar.html" %}
 
@@ -179,5 +183,6 @@
 
 {% include "_mobile_tabbar.html" %}
 
+<script src="{{ url_for('static', filename='js/light_theme.js') }}?v=20261213a" defer></script>
 </body>
 </html>

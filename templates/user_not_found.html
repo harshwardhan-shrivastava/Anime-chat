@@ -59,8 +59,12 @@
         }
         .unf-btn:hover { filter: brightness(1.1); }
     </style>
+<link rel="stylesheet"
+    href="{{ url_for('static', filename='css/light.css') }}?v=20261213h">
+<link rel="stylesheet"
+    href="{{ url_for('static', filename='css/light-pages.css') }}?v=20261213g">
 </head>
-<body>
+<body class="theme-light">
     {% include '_navbar.html' %}
 
     <main>
@@ -79,5 +83,6 @@
 
 {% include "_footer.html" %}
 
+<script src="{{ url_for('static', filename='js/light_theme.js') }}?v=20261213a" defer></script>
 </body>
 </html>

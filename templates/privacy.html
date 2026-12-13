@@ -24,35 +24,39 @@
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
-            background: #0b1018;
-            color: #cbd5e1;
+            background: #f7f1e8;
+            color: #3f3846;
             font-family: 'Montserrat', system-ui, sans-serif;
             line-height: 1.7;
         }
         .bg { position: fixed; inset: 0; z-index: -1;
-              background: linear-gradient(145deg, #07090f 0%, #0d1324 35%, #111827 65%, #090b10 100%); }
+              background: radial-gradient(900px 600px at 8% -6%, #ffe3cf 0%, rgba(255,227,207,0) 62%), radial-gradient(820px 560px at 96% 4%, #e6dcff 0%, rgba(230,220,255,0) 60%), radial-gradient(900px 700px at 74% 96%, #d8f2ee 0%, rgba(216,242,238,0) 62%), linear-gradient(180deg, #fbf6ef 0%, #f5eee6 60%, #f3ece6 100%); }
         .wrap { max-width: 860px; margin: 0 auto; padding: 48px 24px 24px; }
-        .brand { display: inline-block; font-size: 1.6rem; font-weight: 800; color: #fff;
+        .brand { display: inline-block; font-size: 1.6rem; font-weight: 800; color: #221e2b;
                  text-decoration: none; letter-spacing: 0.5px; }
         .brand span { color: #22c55e; }
-        h1 { color: #fff; font-size: 2rem; font-weight: 800; margin: 32px 0 8px; }
-        .updated { color: #64748b; font-size: 0.8rem; margin-bottom: 28px; }
+        h1 { color: #221e2b; font-size: 2rem; font-weight: 800; margin: 32px 0 8px; }
+        .updated { color: #8f8695; font-size: 0.8rem; margin-bottom: 28px; }
         h2 { color: #22c55e; font-size: 1.15rem; font-weight: 700; margin: 36px 0 12px; }
-        p { margin-bottom: 14px; color: #94a3b8; }
+        p { margin-bottom: 14px; color: #5f5666; }
         ul { margin: 0 0 14px 22px; }
-        li { margin-bottom: 8px; color: #94a3b8; }
+        li { margin-bottom: 8px; color: #5f5666; }
         a { color: #22c55e; text-decoration: none; }
         a:hover { text-decoration: underline; }
         .back { display: inline-block; margin-top: 36px; padding: 10px 22px;
-                background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);
-                border-radius: 999px; color: #e2e8f0; font-weight: 600; font-size: 0.85rem; }
+                background: #fffdfb; border: 1px solid #ecdcd0;
+                border-radius: 999px; color: #4a4155; font-weight: 600; font-size: 0.85rem; }
         .back:hover { border-color: #22c55e; color: #22c55e; text-decoration: none; }
-        .card { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.07);
+        .card { background: #fffdfb; border: 1px solid #ecdcd0;
                 border-radius: 16px; padding: 26px 28px; margin-top: 30px; }
         .card h2 { margin-top: 0; }
     </style>
+<link rel="stylesheet"
+    href="{{ url_for('static', filename='css/light.css') }}?v=20261213h">
+<link rel="stylesheet"
+    href="{{ url_for('static', filename='css/light-pages.css') }}?v=20261213g">
 </head>
-<body>
+<body class="theme-light">
 
 {% include "_navbar.html" %}
 
@@ -180,5 +184,6 @@
 
 {% include "_mobile_tabbar.html" %}
 
+<script src="{{ url_for('static', filename='js/light_theme.js') }}?v=20261213a" defer></script>
 </body>
 </html>

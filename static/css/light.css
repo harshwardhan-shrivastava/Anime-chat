@@ -1,0 +1,778 @@
+/* ==========================================================
+   OTAKUL — LIGHT THEME + 3D CARDS
+   A white / grey surface with each anime card tinted by its
+   own poster colour. Loaded AFTER style.css and only applies
+   to pages whose <body> carries class="theme-light".
+   Every rule is scoped, so dark pages stay exactly as they are.
+   ========================================================== */
+
+body.theme-light{
+    background:#f7f1e8;
+    color:#221e2b;
+}
+
+/* ---------- page background: warm paper with soft anime-poster
+   washes (peach, lilac, mint, rose) instead of a plain white sheet ---------- */
+
+.theme-light .background{
+    background:
+    radial-gradient(900px 640px at 6% -8%, #ffe2cc 0%, rgba(255,226,204,0) 64%),
+    radial-gradient(820px 560px at 98% 2%, #e6dcff 0%, rgba(230,220,255,0) 62%),
+    radial-gradient(940px 720px at 78% 96%, #d6f1ec 0%, rgba(214,241,236,0) 64%),
+    radial-gradient(760px 540px at 14% 92%, #ffe0ea 0%, rgba(255,224,234,0) 62%),
+    linear-gradient(180deg,#fbf6ef 0%, #f5eee6 60%, #f3ece6 100%);
+}
+
+/* a faint paper grain, so the page reads printed rather than flat */
+.theme-light .background::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    background-image:radial-gradient(rgba(120,88,58,.10) 1px, transparent 1px);
+    background-size:24px 24px;
+    opacity:.35;
+    pointer-events:none;
+}
+
+.theme-light .background .circle{
+    display:none;
+}
+
+/* ---------- navbar ---------- */
+
+.theme-light nav.main-nav,
+.theme-light .main-nav{
+    background:rgba(255,252,247,.88);
+    border:1px solid #ecdcd0;
+    box-shadow:0 1px 2px rgba(64,44,32,.05), 0 12px 30px -24px rgba(64,44,32,.45);
+}
+
+.theme-light .logo-chat{
+    color:#111827;
+}
+
+.theme-light .nav-links a{
+    color:#544b60;
+}
+
+.theme-light .nav-links a:hover{
+    color:#221e2b;
+    background:#f7ece1;
+    box-shadow:none;
+}
+
+.theme-light .nav-burger-bar{
+    background:#111827;
+}
+
+.theme-light .nav-burger:hover{
+    background:#eef0f3;
+}
+
+.theme-light .mood-btn{
+    color:#4a4155;
+    border:1px solid #ecdcd0;
+    background:#fffdfa;
+}
+
+.theme-light .mood-btn:hover{
+    color:#221e2b;
+    border-color:#dcc9b9;
+    background:#faf1e7;
+}
+
+.theme-light .lang-toggle{
+    background:#fffdfa;
+    border:1px solid #ecdcd0;
+    color:#6d6572;
+}
+
+.theme-light .lang-toggle .lang-en.active,
+.theme-light .lang-toggle .lang-ja.active{
+    background:#8F5BFF;
+    color:#fff;
+}
+
+.theme-light .nav-user-pill{
+    background:#fffdfa;
+    border:1px solid #ecdcd0;
+    color:#221e2b;
+}
+
+.theme-light .nav-user-pill:hover{
+    background:#faf1e7;
+    border-color:#dcc9b9;
+}
+
+.theme-light .nav-user-menu{
+    background:#fffdfa;
+    border:1px solid #ecdcd0;
+    box-shadow:0 24px 60px -24px rgba(64,44,32,.45);
+}
+
+.theme-light .nav-user-menu-head,
+.theme-light .nav-user-name{
+    color:#111827;
+}
+
+.theme-light .nav-user-menu-head:hover{
+    background:#faf1e7;
+    box-shadow:none;
+}
+
+.theme-light .nav-user-menu-item{
+    color:#374151;
+}
+
+.theme-light .nav-user-menu-item i{
+    color:#8b93a3;
+}
+
+.theme-light .nav-user-menu-item:hover{
+    background:#faf1e7;
+    color:#221e2b;
+    box-shadow:none;
+}
+
+.theme-light .nav-user-menu-item:hover i{
+    color:#6d28d9;
+    filter:none;
+}
+
+.theme-light .nav-user-menu-item.danger{
+    color:#dc2626;
+}
+
+.theme-light .nav-user-menu-item.danger:hover{
+    background:#fef2f2;
+    color:#b91c1c;
+    box-shadow:none;
+}
+
+.theme-light .nav-user-menu-divider{
+    background:#efe4d9;
+}
+
+.theme-light .lang-toggle-row,
+.theme-light .lang-toggle-row .lang-toggle-label{
+    color:#6b7280;
+}
+
+/* the reminder bell is dressed inline by _navbar.html (dark chrome) */
+.theme-light .main-nav > .un-bell{
+    border:1px solid #ecdcd0;
+    background:#fffdfa;
+    color:#4a4155;
+}
+
+.theme-light .main-nav > .un-bell:hover{
+    background:#faf1e7;
+    border-color:#dcc9b9;
+    color:#221e2b;
+    box-shadow:none;
+}
+
+/* ---------- hero + search ---------- */
+
+.theme-light .hero h1,
+.theme-light .browse-head h1,
+.theme-light .section-title h2{
+    color:#221e2b;
+}
+
+.theme-light .hero h1{
+    animation:none;
+}
+
+.theme-light .hero h1 .hero-words{
+    background:linear-gradient(100deg,#5b21b6,#7c3aed 35%,#0e7490 70%,#5b21b6);
+    background-size:220% 100%;
+    -webkit-background-clip:text;
+    background-clip:text;
+    -webkit-text-fill-color:transparent;
+    color:transparent;
+    filter:none;
+    animation:wordShimmer 12s linear infinite;
+}
+
+.theme-light .hero p{
+    color:#5f5666;
+}
+
+/* hero buttons carry their colours inline (dark-theme ghost button),
+   so these have to out-rank the style attribute */
+.theme-light .hero-cta a{
+    background:#fffdfa !important;
+    border:1px solid #ecdcd0 !important;
+    color:#221e2b !important;
+    box-shadow:0 1px 2px rgba(64,44,32,.06) !important;
+}
+
+.theme-light .hero-cta a:hover{
+    background:#faf1e7 !important;
+    border-color:#dcc9b9 !important;
+}
+
+/* the primary button keeps its colour, it just moves to the light palette */
+.theme-light .hero-cta a[href="/reviews"]{
+    background:linear-gradient(135deg,#00c16a,#00d96f) !important;
+    border:1px solid transparent !important;
+    color:#04140b !important;
+    box-shadow:0 10px 24px -14px rgba(0,150,80,.8) !important;
+}
+
+.theme-light .hero-cta a i{
+    color:#15803d;
+}
+
+.theme-light .hero .search-box{
+    background:#fffdfa;
+    border:1px solid #ecdcd0;
+    box-shadow:0 1px 2px rgba(64,44,32,.05), 0 18px 40px -30px rgba(64,44,32,.55);
+}
+
+.theme-light .search-box i{
+    color:#8F5BFF;
+}
+
+.theme-light .search-box input{
+    color:#221e2b;
+}
+
+.theme-light .search-box input::placeholder{
+    color:#a49aa8;
+}
+
+.theme-light #searchResults{
+    background:#fffdfa;
+    border:1px solid #ecdcd0;
+    box-shadow:0 24px 60px -24px rgba(64,44,32,.4);
+    color:#221e2b;
+}
+
+.theme-light .browse-sub,
+.theme-light .section-title .browse-sub,
+.theme-light .load-more-info{
+    color:#6d6572;
+}
+
+/* ---------- browse filters ---------- */
+
+.theme-light .sort-tab{
+    background:#fffdfa;
+    border:1px solid #ecdcd0;
+    color:#544b60;
+}
+
+.theme-light .sort-tab:hover{
+    border-color:#dcc9b9;
+    color:#221e2b;
+}
+
+.theme-light .sort-tab.active{
+    background:linear-gradient(135deg,#8F5BFF,#5B2FD6);
+    color:#fff;
+    border-color:transparent;
+    box-shadow:0 10px 24px -12px rgba(91,47,214,.7);
+}
+
+.theme-light .genre-chip{
+    background:#fffdfa;
+    border:1px solid #ecdcd0;
+    color:#544b60;
+}
+
+.theme-light .genre-chip:hover{
+    border-color:#dcc9b9;
+    color:#221e2b;
+}
+
+.theme-light .genre-chip.active{
+    background:linear-gradient(135deg,#8F5BFF,#5B2FD6);
+    color:#fff;
+    border-color:transparent;
+}
+
+.theme-light .mob-genres a{
+    background:#fffdfa;
+    border:1px solid #ecdcd0;
+    color:#544b60;
+}
+
+.theme-light .load-more-btn{
+    background:#111827;
+    color:#fff;
+    box-shadow:0 12px 26px -14px rgba(16,24,40,.8);
+}
+
+.theme-light .load-more-btn:hover{
+    box-shadow:0 16px 32px -14px rgba(16,24,40,.9);
+}
+
+/* ==========================================================
+   ANIME CARD — white tile, own accent colour, 3D on hover
+   ========================================================== */
+
+.theme-light .anime-grid{
+    perspective:1300px;
+    perspective-origin:50% 35%;
+}
+
+.theme-light .anime-card{
+    --accent:#8f5bff;
+    --accent-ink:#5b21b6;
+    --accent-soft:rgba(143,91,255,.18);
+    --accent-wash:rgba(143,91,255,.10);
+    --accent-shadow:rgba(143,91,255,.32);
+    --rx:0deg;
+    --ry:0deg;
+    --gx:50%;
+    --gy:0%;
+
+    position:relative;
+    background:
+        linear-gradient(180deg, #fffdfb 0%, #fffdfb 58%, var(--accent-wash) 100%);
+    border:1px solid var(--accent-soft);
+    border-radius:18px;
+    box-shadow:
+        0 1px 2px rgba(64,44,32,.06),
+        0 12px 26px -18px rgba(64,44,32,.4);
+    transform-style:preserve-3d;
+    transform:rotateX(0deg) rotateY(0deg) translateZ(0);
+    transition:transform .32s cubic-bezier(.2,.7,.3,1),
+               box-shadow .32s ease,
+               border-color .32s ease;
+    will-change:transform;
+}
+
+/* the anime's own colour as the card's content rule */
+.theme-light .anime-card .card-content{
+    border-top:2px solid var(--accent);
+}
+
+/* anime-coloured underline that draws in on hover */
+.theme-light .anime-card::after{
+    content:"";
+    position:absolute;
+    left:0;
+    right:0;
+    bottom:0;
+    height:3px;
+    border-radius:0 0 17px 17px;
+    background:linear-gradient(90deg,var(--accent),rgba(255,255,255,0));
+    transform:scaleX(0);
+    transform-origin:left center;
+    transition:transform .4s cubic-bezier(.2,.7,.3,1);
+    pointer-events:none;
+    z-index:4;
+}
+
+.theme-light .anime-card:focus-within{
+    border-color:var(--accent);
+    box-shadow:0 0 0 3px var(--accent-soft);
+}
+
+@media (hover:hover) and (pointer:fine){
+    .theme-light .anime-card:hover{
+        transform:
+            translate3d(0,-10px,0)
+            rotateX(var(--rx))
+            rotateY(var(--ry))
+            scale(1.02);
+        border-color:var(--accent);
+        box-shadow:
+            0 2px 6px rgba(16,24,40,.06),
+            0 34px 60px -26px var(--accent-shadow),
+            0 18px 40px -28px rgba(16,24,40,.65);
+    }
+
+    .theme-light .anime-card:hover::after{
+        transform:scaleX(1);
+    }
+
+    .theme-light .anime-card:hover .image-box img{
+        transform:scale(1.06);
+    }
+}
+
+/* pressed = the card pushes back into the page, then the click lands */
+.theme-light .anime-card.is-pressed{
+    transform:
+        translate3d(0,-2px,0)
+        rotateX(var(--rx))
+        rotateY(var(--ry))
+        scale(.985);
+    transition-duration:.1s;
+}
+
+/* glossy light that follows the cursor across the poster */
+.theme-light .image-box{
+    background:#f6efe7;
+}
+
+.theme-light .image-box::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:radial-gradient(
+        420px circle at var(--gx) var(--gy),
+        rgba(255,255,255,.42),
+        rgba(255,255,255,0) 62%);
+    opacity:0;
+    transition:opacity .3s ease;
+    pointer-events:none;
+    z-index:3;
+}
+
+@media (hover:hover) and (pointer:fine){
+    .theme-light .anime-card:hover .image-box::after{
+        opacity:1;
+    }
+}
+
+.theme-light .anime-card img{
+    background:#f6efe7;
+}
+
+/* ---------- card text ---------- */
+
+.theme-light .card-content h3{
+    color:#221e2b;
+}
+
+.theme-light .anime-description,
+.theme-light .members{
+    color:#6d6572;
+}
+
+.theme-light .heart{
+    color:#a49aa8;
+}
+
+.theme-light .enter-chat{
+    color:var(--accent-ink);
+}
+
+.theme-light .enter-chat:hover{
+    color:#221e2b;
+}
+
+.theme-light .card-list-btn{
+    color:#a49aa8;
+}
+
+.theme-light .card-list-btn:hover{
+    color:var(--accent-ink);
+}
+
+.theme-light .rating-badge{
+    background:#fffdfa;
+    border:1px solid #f0d48a;
+    color:#a16207;
+    box-shadow:0 4px 12px -6px rgba(16,24,40,.4);
+}
+
+.theme-light .anime-badge{
+    box-shadow:0 6px 16px -8px rgba(16,24,40,.55);
+}
+
+/* meta chips stay neutral so the poster keeps the colour */
+.theme-light .chip-episodes{
+    background:#f3f0ff;
+    color:#5b21b6;
+    border:1px solid #ddd2ff;
+}
+
+.theme-light .chip-sub{
+    background:#fffaeb;
+    color:#a16207;
+    border:1px solid #f3e2b0;
+}
+
+.theme-light .chip-dub{
+    background:#fff1f4;
+    color:#be123c;
+    border:1px solid #fbd0da;
+}
+
+.theme-light .chip-arcs{
+    background:#eff6ff;
+    color:#1d4ed8;
+    border:1px solid #cfe0fd;
+}
+
+/* ---------- footer ---------- */
+
+.theme-light .site-footer{
+    background:linear-gradient(180deg, rgba(247,241,232,0) 0%, rgba(255,252,247,.9) 42%, #fffcf7 100%);
+    border-top:1px solid #eadfd3;
+}
+
+.theme-light .site-footer .footer-logo{
+    color:#221e2b;
+}
+
+.theme-light .site-footer p,
+.theme-light .site-footer .footer-col a{
+    color:#6d6572;
+}
+
+.theme-light .site-footer .footer-col h4{
+    color:#221e2b;
+}
+
+.theme-light .site-footer .footer-col a:hover{
+    color:#15803d;
+}
+
+.theme-light .site-footer .footer-bottom{
+    border-top:1px solid #efe4d9;
+    color:#8f8695;
+}
+
+.theme-light .site-footer .support-modal{
+    background:rgba(15,23,42,.4);
+}
+
+.theme-light .site-footer .support-modal-card{
+    background:#fffdfb;
+    border:1px solid #ecdcd0;
+    box-shadow:0 30px 80px -30px rgba(64,44,32,.55);
+}
+
+.theme-light .site-footer .support-panel-title,
+.theme-light .site-footer .s-card-head{
+    color:#111827;
+}
+
+.theme-light .site-footer .support-close{
+    background:#f5f6f8;
+    border:1px solid #e4e6eb;
+    color:#6b7280;
+}
+
+.theme-light .site-footer .support-close:hover{
+    background:#eceef2;
+    color:#111827;
+}
+
+.theme-light .site-footer .support-card{
+    border:1px solid #efe4d9;
+    background:#fbf4ec;
+}
+
+.theme-light .site-footer .s-card-id{
+    background:#f1f2f5;
+    border:1px solid #e4e6eb;
+    color:#111827;
+}
+
+.theme-light .site-footer .s-copy{
+    background:#ffffff;
+    border:1px solid #dfe2e8;
+    color:#374151;
+}
+
+.theme-light .site-footer .s-card-hint,
+.theme-light .site-footer .support-note{
+    color:#8b93a3;
+}
+
+/* ---------- mobile bottom bar ---------- */
+
+@media (max-width:820px){
+    /* the genre rail is a <nav>, so it inherits the dark navbar slab */
+    .theme-light .mob-genres{
+        background:transparent;
+        border:0;
+        box-shadow:none;
+        backdrop-filter:none;
+        -webkit-backdrop-filter:none;
+    }
+
+    .theme-light .mob-tabbar{
+        background:rgba(255,252,247,.95);
+        border-top:1px solid #eadfd3;
+        box-shadow:0 -10px 30px -24px rgba(64,44,32,.5);
+    }
+
+    .theme-light .mob-tabbar .mtb-item{
+        color:#8f8695;
+    }
+
+    .theme-light .mob-tabbar .mtb-item.active{
+        color:#15803d;
+        text-shadow:none;
+    }
+
+    .theme-light .mob-tabbar .mtb-item.active i{
+        filter:none;
+    }
+
+    .theme-light .mob-tabbar .mtb-item.active .mtb-avatar{
+        border-color:#15803d;
+    }
+
+    .theme-light .mob-spotlight{
+        border:1px solid #eadfd3;
+        box-shadow:0 20px 44px -30px rgba(64,44,32,.6);
+    }
+
+    .theme-light .mob-genres a:active{
+        background:#f0f1f4;
+        border-color:#c9ccd4;
+        color:#111827;
+    }
+}
+
+/* ---------- flash messages ---------- */
+
+.theme-light .flash-error{
+    background:#fef2f2;
+    border:1px solid #fecaca;
+    color:#b91c1c;
+}
+
+.theme-light .flash-success{
+    background:#f0fdf4;
+    border:1px solid #bbf7d0;
+    color:#15803d;
+}
+
+/* ==========================================================
+   FOR YOU page: same white tiles, same accent + 3D feel
+   ========================================================== */
+
+.theme-light .foryou-hero h1,
+.theme-light .foryou-section-head h2,
+.theme-light .empty-card h2{
+    color:#221e2b;
+}
+
+.theme-light .foryou-hero h1 span{
+    color:#7c3aed;
+    text-shadow:none;
+}
+
+.theme-light .foryou-hero p,
+.theme-light .foryou-section-head p,
+.theme-light .pick-genres,
+.theme-light .empty-card p{
+    color:#6d6572;
+}
+
+.theme-light .hero-badge,
+.theme-light .foryou-section-tag,
+.theme-light .genre-chip-mini{
+    background:#f3f0ff;
+    border:1px solid #ddd2ff;
+    color:#5b21b6;
+}
+
+.theme-light .foryou-retake-btn{
+    background:#fffdfa;
+    border:1px solid #ecdcd0;
+    color:#4a4155;
+}
+
+.theme-light .foryou-retake-btn:hover{
+    border-color:#dcc9b9;
+    background:#faf1e7;
+    color:#221e2b;
+}
+
+.theme-light .pick-grid{
+    perspective:1300px;
+}
+
+.theme-light .pick-card{
+    --accent:#8f5bff;
+    --accent-ink:#5b21b6;
+    --accent-soft:rgba(143,91,255,.18);
+    --accent-wash:rgba(143,91,255,.10);
+    --accent-shadow:rgba(143,91,255,.32);
+
+    background:linear-gradient(180deg, #fffdfb 0%, #fffdfb 58%, var(--accent-wash) 100%);
+    border:1px solid var(--accent-soft);
+    border-radius:18px;
+    box-shadow:
+        0 1px 2px rgba(64,44,32,.06),
+        0 12px 26px -18px rgba(64,44,32,.4);
+    transform-style:preserve-3d;
+    transition:transform .32s cubic-bezier(.2,.7,.3,1),
+               box-shadow .32s ease,
+               border-color .32s ease;
+}
+
+@media (hover:hover) and (pointer:fine){
+    .theme-light .pick-card:hover{
+        transform:translate3d(0,-8px,0) rotateX(4deg) scale(1.02);
+        border-color:var(--accent);
+        box-shadow:
+            0 2px 6px rgba(16,24,40,.06),
+            0 34px 60px -26px var(--accent-shadow);
+    }
+}
+
+.theme-light .pick-poster{
+    background:#f6efe7;
+}
+
+.theme-light .pick-eps{
+    background:rgba(255,252,247,.94);
+    border:1px solid #eadfd3;
+    color:#221e2b;
+}
+
+.theme-light .pick-info h3 a{
+    color:#221e2b;
+}
+
+.theme-light .pick-info h3 a:hover{
+    color:var(--accent-ink, #5b21b6);
+}
+
+.theme-light .pick-meta span{
+    background:#faf3ea;
+    border:1px solid #eadfd3;
+    color:#544b60;
+}
+
+.theme-light .pick-meta .pick-rating{
+    background:#fffaeb;
+    border-color:#f3e2b0;
+    color:#a16207;
+}
+
+.theme-light .pick-btn-ghost{
+    background:#fffdfa;
+    border:1px solid #ecdcd0;
+    color:#4a4155;
+}
+
+.theme-light .pick-btn-ghost:hover{
+    background:#faf1e7;
+    border-color:#dcc9b9;
+    color:#221e2b;
+}
+
+.theme-light .empty-card{
+    background:#fffdfb;
+    border:1px solid #ecdcd0;
+    box-shadow:0 20px 50px -34px rgba(64,44,32,.5);
+}
+
+.theme-light .empty-icon{
+    background:#f3f0ff;
+    border:1px solid #ddd2ff;
+}
+
+/* ---------- phones: no tilt, keep the tiles flat ---------- */
+
+@media (max-width:820px), (hover:none), (prefers-reduced-motion:reduce){
+    .theme-light .anime-card:hover,
+    .theme-light .anime-card.is-pressed,
+    .theme-light .pick-card:hover{
+        transform:none;
+    }
+}

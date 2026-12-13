@@ -29,8 +29,12 @@
         <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     </noscript>
     <script src="https://kit.fontawesome.com/6c5c3d9d54.js" crossorigin="anonymous" defer></script>
+<link rel="stylesheet"
+    href="{{ url_for('static', filename='css/light.css') }}?v=20261213h">
+<link rel="stylesheet"
+    href="{{ url_for('static', filename='css/light-pages.css') }}?v=20261213g">
 </head>
-<body data-page="profile">
+<body class="theme-light" data-page="profile">
     <div class="background">
         <div class="circle one"></div>
         <div class="circle two"></div>
@@ -379,5 +383,6 @@
 
 {% include "_mobile_tabbar.html" %}
 
+<script src="{{ url_for('static', filename='js/light_theme.js') }}?v=20261213a" defer></script>
 </body>
 </html>

@@ -35,3 +35,6 @@ turso-serverless==0.1.0
 uritemplate==4.2.0
 urllib3==2.7.0
 Werkzeug==3.1.8   
+
+# Poster dominant-colour extraction for the light theme (cover_colors.py).
+Pillow==13.0.0

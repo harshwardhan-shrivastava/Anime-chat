@@ -106,8 +106,12 @@
         .uh-page-btn.disabled { opacity: 0.4; pointer-events: none; }
         .uh-page-num { color: #9aa2bd; font-size: 0.85rem; }
     </style>
+<link rel="stylesheet"
+    href="{{ url_for('static', filename='css/light.css') }}?v=20261213h">
+<link rel="stylesheet"
+    href="{{ url_for('static', filename='css/light-pages.css') }}?v=20261213g">
 </head>
-<body>
+<body class="theme-light">
     <div class="uh-crumb">
         <a href="{{ url_for('reviews_page') }}"><i class="fas fa-arrow-left"></i> Community reviews</a>
         {# The reminder bell's seat. templates/_up_next_alert.html moves its
@@ -200,5 +204,6 @@
 
 {% include "_mobile_tabbar.html" %}
 
+<script src="{{ url_for('static', filename='js/light_theme.js') }}?v=20261213a" defer></script>
 </body>
 </html>

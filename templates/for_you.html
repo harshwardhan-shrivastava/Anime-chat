@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="manifest" href="/manifest.webmanifest">
-    <meta name="theme-color" content="#0d1117">
+    <meta name="theme-color" content="#f2f3f5">
     <link rel="apple-touch-icon" href="/static/icons/apple-touch-icon.png">
     <title>New to Anime | Otakul</title>
     {% set noindex = True %}
@@ -19,6 +19,10 @@
           href="{{ url_for('static', filename='css/auth.css') }}?v=20260903a">
     <link rel="stylesheet"
           href="{{ url_for('static', filename='css/for_you.css') }}?v=20260902u">
+
+    <!-- Light surface + per-anime card colour + 3D cards (scoped to .theme-light) -->
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/light.css') }}?v=20261213h">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://s4.anilist.co" crossorigin>
     <link rel="dns-prefetch" href="https://s4.anilist.co">
@@ -30,8 +34,10 @@
         <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     </noscript>
     <script src="https://kit.fontawesome.com/6c5c3d9d54.js" crossorigin="anonymous" defer></script>
+<link rel="stylesheet"
+    href="{{ url_for('static', filename='css/light-pages.css') }}?v=20261213g">
 </head>
-<body>
+<body class="theme-light">
     <div class="background">
         <div class="circle one"></div>
         <div class="circle two"></div>
@@ -135,6 +141,8 @@
 {% include "_footer.html" %}
 
 {% include "_mobile_tabbar.html" %}
+
+<script src="{{ url_for('static', filename='js/light_theme.js') }}?v=20261213h" defer></script>
 
 </body>
 </html>

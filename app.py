@@ -511,6 +511,17 @@ def anime_img(image):
     return url_for("static", filename="images/anime/" + image)
 
 
+@app.route("/api/accent/<slug>")
+def anime_accent(slug):
+    """The poster's own dominant colour, used by the light theme so every
+    anime card is tinted with that show's colours. Computed once per title
+    server-side (see cover_colors.py) and cached on disk."""
+    from cover_colors import color_for_slug
+    resp = jsonify({"slug": slug, "color": color_for_slug(slug)})
+    resp.headers["Cache-Control"] = "public, max-age=604800"
+    return resp
+
+
 @app.template_filter("anime_img_large")
 def anime_img_large(image):
     """Like anime_img — AniList cover URLs are served in the large (HD)

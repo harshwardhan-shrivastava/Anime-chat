@@ -43,3 +43,14 @@ anime_anilist_counts.json
 
 # Runtime SQLite database (dev fallback only — production uses Turso)
 animechat.db
+
+# Cache of computed poster colours (cover_colors.py)
+anime_cover_colors.json
+anime_cover_colors.json.tmp
+
+# local test virtualenv
+.venv/
+
+# SQLite side files created while the app runs
+animechat.db-shm
+animechat.db-wal
